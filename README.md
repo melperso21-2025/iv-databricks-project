@@ -88,11 +88,11 @@ El proyecto utiliza **Unity Catalog** para garantizar el control total de los ac
 ---
 
 ## 📈 Evidencias y Resultados
-* 📊 **Dashboards**: [Product_Department_Perfromance PDF](/Workspace/Users/melperso21@hotmail.com/iv-databricks-project/iv-databricks-project/10_dashboards/Dashboard_GOLD_Product_Department_Performance 2026-01-18 20_22.pdf) | [User_Product_insights PDF](/Workspace/Users/melperso21@hotmail.com/iv-databricks-project/iv-databricks-project/10_dashboards/Dashboard_GOLD_User_Product_Insights 2026-01-18 20_23.pdf) | [📂 10_dashboards](https://adb-7405606125108275.15.azuredatabricks.net/browse/folders/2961458290009116?o=7405606125108275).
+* 📊 **Dashboards**: [Product_Department_Performance PDF](https://adb-7405606125108275.15.azuredatabricks.net/editor/files/2961458290009120?o=7405606125108275) | [User_Product_insights PDF](https://adb-7405606125108275.15.azuredatabricks.net/editor/files/2961458290009118?o=7405606125108275) | [📂 10_dashboards](https://adb-7405606125108275.15.azuredatabricks.net/browse/folders/2961458290009116?o=7405606125108275).
 * ⚙️ **Orquestación**: [📂 08_wf_etl_job](https://adb-7405606125108275.15.azuredatabricks.net/browse/folders/2961458290009110?o=7405606125108275) (Flujo automatizado con Databricks Jobs).
 ![Texto descriptivo](08_wf_etl_job/wf_etl_iv_project_graph.png)
 * 📜 **Certificaciones**:
-    * [Certificado Databricks Fundamentals Accreditations - Spanish](/Workspace/Users/melperso21@hotmail.com/iv-databricks-project/iv-databricks-project/07_certificaciones/3664_3_1369509_1768532195_Databricks - Generic.pdf)
+    * [Certificado Databricks Fundamentals Accreditations - Spanish](https://adb-7405606125108275.15.azuredatabricks.net/editor/files/2961458290009109?o=7405606125108275)
 
 
 ---

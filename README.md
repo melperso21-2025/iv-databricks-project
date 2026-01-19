@@ -93,6 +93,7 @@ El proyecto utiliza **Unity Catalog** para garantizar el control total de los ac
 ![Texto descriptivo](08_wf_etl_job/wf_etl_iv_project_graph.png)
 * 📜 **Certificaciones**:
     * [Certificado Databricks Fundamentals Accreditations - Spanish](https://adb-7405606125108275.15.azuredatabricks.net/editor/files/2961458290009109?o=7405606125108275)
+    * [Certificado Databricks Generative AI Fundamentals - Spanish](https://adb-7405606125108275.15.azuredatabricks.net/editor/files/509551325859586?o=7405606125108275)
 
 
 ---

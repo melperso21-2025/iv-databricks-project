@@ -1,0 +1,783 @@
+{
+  "datasets": [
+    {
+      "name": "9db8f80d",
+      "displayName": "ds_kpi_user_behavior",
+      "queryLines": [
+        "SELECT\r\n",
+        "  total_users,\r\n",
+        "  total_orders,\r\n",
+        "  total_products,\r\n",
+        "  avg_orders_per_user,\r\n",
+        "  avg_basket_size,\r\n",
+        "  avg_reorder_rate,\r\n",
+        "  processed_at\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_user_behavior\r\n",
+        "ORDER BY processed_at DESC\r\n",
+        "LIMIT 1;"
+      ],
+      "catalog": "adb_iv_project",
+      "schema": "silver"
+    },
+    {
+      "name": "b0656524",
+      "displayName": "ds_product_reorder_topN",
+      "queryLines": [
+        "SELECT\r\n",
+        "  product_name,\r\n",
+        "  total_orders,\r\n",
+        "  total_reorders,\r\n",
+        "  reorder_rate\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_product_reorder\r\n",
+        "WHERE total_orders >= :p_min_orders\r\n",
+        "ORDER BY reorder_rate DESC\r\n",
+        "LIMIT :p_top_n;"
+      ],
+      "parameters": [
+        {
+          "displayName": "p_min_orders",
+          "keyword": "p_min_orders",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "p_top_n",
+          "keyword": "p_top_n",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ce662e30",
+      "displayName": "ds_product_volumen_topN",
+      "queryLines": [
+        "SELECT\r\n",
+        "  product_name,\r\n",
+        "  total_orders,\r\n",
+        "  total_reorders,\r\n",
+        "  reorder_rate\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_product_reorder\r\n",
+        "ORDER BY total_orders DESC\r\n",
+        "LIMIT :p_top_n;"
+      ],
+      "parameters": [
+        {
+          "displayName": "p_top_n",
+          "keyword": "p_top_n",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "573d5a70",
+      "displayName": "User & Product Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "total-users",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9db8f80d",
+                  "fields": [
+                    {
+                      "name": "sum(total_users)",
+                      "expression": "SUM(`total_users`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_users)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total Usuarios",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "acd1c649",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9db8f80d",
+                  "fields": [
+                    {
+                      "name": "sum(total_orders)",
+                      "expression": "SUM(`total_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_orders)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total de Ordenes",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "2b807d4c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9db8f80d",
+                  "fields": [
+                    {
+                      "name": "sum(avg_orders_per_user)",
+                      "expression": "SUM(`avg_orders_per_user`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_orders_per_user)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Frecuencia por Usuario",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "1867b393",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9db8f80d",
+                  "fields": [
+                    {
+                      "name": "sum(avg_reorder_rate)",
+                      "expression": "SUM(`avg_reorder_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_reorder_rate)",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de Recompra",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "b19f114a",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"font-size:24px\">**DASHBOARD USER PRODUCT INSIGHT**</span></span>\n",
+                "\n",
+                "<span style=\"font-size: 14px;\">*Este dashboard analiza el comportamiento de compra y recompra de los usuarios, permitiendo identificar productos con mayor volumen y mayor tasa de fidelización.Este dashboard analiza el comportamiento de compra y recompra de los usuarios, permitiendo identificar productos con mayor volumen y mayor tasa de fidelización.*</span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#015191"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "d8a58233",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"font-size: 18px;color: #077A9D;\">KPIs PRINCIPALES</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#D7D7D7"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "top-20-ordenes-producto",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ce662e30",
+                  "fields": [
+                    {
+                      "name": "sum(total_orders)",
+                      "expression": "SUM(`total_orders`)"
+                    },
+                    {
+                      "name": "product_name",
+                      "expression": "`product_name`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "product_name",
+                  "displayName": "Productos",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_orders)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sum(total_orders)",
+                  "legend": {
+                    "title": "Total de ordenes"
+                  },
+                  "scale": {
+                    "type": "quantitative",
+                    "colorRamp": {
+                      "mode": "scheme",
+                      "scheme": "reds"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "title": "Top 20 de ordenes por producto",
+                "showTitle": false
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "d3f99e38",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"font-size: 18px;color: #077A9D;\">**Top 20 de ordenes por producto**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#D7D7D7"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "bbb8c5cd",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"font-size: 18px;color: #077A9D;\">**Top 20 de reordenes por producto**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#D7D7D7"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 7,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "a4a57905",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ce662e30",
+                  "fields": [
+                    {
+                      "name": "total_reorders",
+                      "expression": "`total_reorders`"
+                    },
+                    {
+                      "name": "product_name",
+                      "expression": "`product_name`"
+                    },
+                    {
+                      "name": "sum(total_reorders)",
+                      "expression": "SUM(`total_reorders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "product_name",
+                  "displayName": "Productos",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_reorders)",
+                  "displayName": "Total de Reordenes",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "total_reorders",
+                  "displayName": "Total de Reordenes",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "title": "Top 20 de ordenes por producto",
+                "showTitle": false
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "93501823",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b0656524",
+                  "fields": [
+                    {
+                      "name": "product_name",
+                      "expression": "`product_name`"
+                    },
+                    {
+                      "name": "total_orders",
+                      "expression": "`total_orders`"
+                    },
+                    {
+                      "name": "total_reorders",
+                      "expression": "`total_reorders`"
+                    },
+                    {
+                      "name": "reorder_rate",
+                      "expression": "`reorder_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "product_name",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "title": "product_name",
+                    "allowSearch": true,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "total_orders",
+                    "numberFormat": "0",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 100001,
+                    "title": "total_orders",
+                    "allowSearch": false,
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "total_reorders",
+                    "numberFormat": "0",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 100002,
+                    "title": "total_reorders",
+                    "allowSearch": false,
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "reorder_rate",
+                    "numberFormat": "0.00",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "float",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 100003,
+                    "title": "reorder_rate",
+                    "allowSearch": false,
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  }
+                ]
+              },
+              "invisibleColumns": [],
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "df741f0b",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"color: #077A9D;\">**TABLA DE LA TASA DE REORDEN POR PRODUCTO**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#D7D7D7"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "d865c3d5",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size: 14px;\">*Tasa de recompra: % de veces que un producto vuelve a comprarse*</span><br><span style=\"font-size: 14px;\">*Frecuencia por usuario: promedio de órdenes por cliente*</span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#015191"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 6,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "1555fd2a",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "filtro-top-de-productos",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f0f44b404c11f4aaf300ee98cbe226/datasets/01f0f44f9eac10569d3862a6c82457be_p_top_n",
+                "query": {
+                  "datasetName": "b0656524",
+                  "parameters": [
+                    {
+                      "name": "p_top_n",
+                      "keyword": "p_top_n"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f0f44b404c11f4aaf300ee98cbe226/datasets/01f0f44fcbba1e6597a426774ba52045_p_top_n",
+                "query": {
+                  "datasetName": "ce662e30",
+                  "parameters": [
+                    {
+                      "name": "p_top_n",
+                      "keyword": "p_top_n"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "p_top_n",
+                    "queryName": "parameter_dashboards/01f0f44b404c11f4aaf300ee98cbe226/datasets/01f0f44f9eac10569d3862a6c82457be_p_top_n"
+                  },
+                  {
+                    "parameterName": "p_top_n",
+                    "queryName": "parameter_dashboards/01f0f44b404c11f4aaf300ee98cbe226/datasets/01f0f44fcbba1e6597a426774ba52045_p_top_n"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Filtro top de productos"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

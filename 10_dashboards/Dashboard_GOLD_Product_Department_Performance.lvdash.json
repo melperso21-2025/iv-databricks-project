@@ -1,0 +1,1102 @@
+{
+  "datasets": [
+    {
+      "name": "efb01996",
+      "displayName": "ds_department_reorder_topN",
+      "queryLines": [
+        "SELECT\r\n",
+        "  department,\r\n",
+        "  reorder_rate,\r\n",
+        "  total_products_sold\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_department_performance\r\n",
+        "WHERE total_products_sold >= :p_min_total_prod\r\n",
+        "ORDER BY reorder_rate DESC\r\n",
+        "LIMIT :p_top_n;"
+      ],
+      "parameters": [
+        {
+          "displayName": "p_top_n",
+          "keyword": "p_top_n",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "p_min_total_prod",
+          "keyword": "p_min_total_prod",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ca2e7122",
+      "displayName": "ds_department_volumen_topN",
+      "queryLines": [
+        "SELECT\r\n",
+        "  department,\r\n",
+        "  total_products_sold,\r\n",
+        "  distinct_orders,\r\n",
+        "  distinct_products,\r\n",
+        "  reorder_rate\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_department_performance\r\n",
+        "ORDER BY total_products_sold DESC\r\n",
+        "LIMIT :p_top_n;"
+      ],
+      "parameters": [
+        {
+          "displayName": "p_top_n",
+          "keyword": "p_top_n",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "38b25f30",
+      "displayName": "ds_product_reorder_ranking",
+      "queryLines": [
+        "SELECT\r\n",
+        "  product_name,\r\n",
+        "  total_orders,\r\n",
+        "  total_reorders,\r\n",
+        "  reorder_rate\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_product_reorder\r\n",
+        "WHERE total_orders >= :p_min_orders\r\n",
+        "ORDER BY total_orders DESC\r\n",
+        "LIMIT :p_top_n;"
+      ],
+      "parameters": [
+        {
+          "displayName": "p_min_orders",
+          "keyword": "p_min_orders",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "p_top_n",
+          "keyword": "p_top_n",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "0a63d362",
+      "displayName": "ds_product_reorder_topN",
+      "queryLines": [
+        "SELECT\r\n",
+        "  product_name,\r\n",
+        "  total_orders,\r\n",
+        "  total_reorders,\r\n",
+        "  reorder_rate\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_product_reorder\r\n",
+        "WHERE total_orders >= :p_min_orders\r\n",
+        "ORDER BY reorder_rate DESC\r\n",
+        "LIMIT :p_top_n;"
+      ],
+      "parameters": [
+        {
+          "displayName": "p_min_orders",
+          "keyword": "p_min_orders",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "p_top_n",
+          "keyword": "p_top_n",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "41f4aaa7",
+      "displayName": "ds_product_volumen_topN",
+      "queryLines": [
+        "SELECT\r\n",
+        "  product_name,\r\n",
+        "  total_orders,\r\n",
+        "  total_reorders,\r\n",
+        "  reorder_rate\r\n",
+        "FROM adb_iv_project.gold.gold_kpi_product_reorder\r\n",
+        "ORDER BY total_orders DESC\r\n",
+        "LIMIT :p_top_n;"
+      ],
+      "parameters": [
+        {
+          "displayName": "p_top_n",
+          "keyword": "p_top_n",
+          "dataType": "INTEGER",
+          "defaultSelection": {
+            "values": {
+              "dataType": "INTEGER",
+              "values": [
+                {
+                  "value": "1000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "e502d225",
+      "displayName": "ds_product_department_reorder",
+      "queryLines": [
+        "SELECT\r\n",
+        "  d.department,\r\n",
+        "  p.product_name,\r\n",
+        "  COUNT(*) AS total_orders,\r\n",
+        "  SUM(op.reordered) AS total_reorders,\r\n",
+        "  AVG(op.reordered) AS reorder_rate\r\n",
+        "FROM silver.fact_order_products op\r\n",
+        "JOIN silver.dim_products p ON op.product_id = p.product_id\r\n",
+        "JOIN silver.dim_departments d ON p.department_id = d.department_id\r\n",
+        "GROUP BY d.department, p.product_name\r\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "33903cfc",
+      "displayName": "Dashboard productos por departamento",
+      "layout": [
+        {
+          "widget": {
+            "name": "fbca8284",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;\">**DAHSBOARD DE MEDICIÓN DE PRODUCTOS POR DEPARTAMENTO**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#491D1D"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "684cdfb2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ca2e7122",
+                  "fields": [
+                    {
+                      "name": "reorder_rate",
+                      "expression": "`reorder_rate`"
+                    },
+                    {
+                      "name": "department",
+                      "expression": "`department`"
+                    },
+                    {
+                      "name": "sum(total_products_sold)",
+                      "expression": "SUM(`total_products_sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "department",
+                  "displayName": "Departamento",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_products_sold)",
+                  "displayName": "Total de productos",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "reorder_rate",
+                  "scale": {
+                    "type": "quantitative",
+                    "colorRamp": {
+                      "mode": "scheme",
+                      "scheme": "greens"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "89a88ade",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "efb01996",
+                  "fields": [
+                    {
+                      "name": "reorder_rate",
+                      "expression": "`reorder_rate`"
+                    },
+                    {
+                      "name": "department",
+                      "expression": "`department`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "department",
+                  "displayName": "Departamento",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "reorder_rate",
+                  "displayName": "Tasa de reorden",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "reorder_rate",
+                  "scale": {
+                    "type": "quantitative",
+                    "colorRamp": {
+                      "mode": "custom-sequential",
+                      "colors": {
+                        "start": "#EFF3FF",
+                        "end": "#774806"
+                      }
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "85b00f0a",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block;\"><span style=\"font-size:18px\">**KPIs Principales**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#3C513E"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "21eee914",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block;\"><span style=\"font-size:18px\">**Departamentos con mayor tasa de recompra**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#3C513E"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 7,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "0f08a13a",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e502d225",
+                  "fields": [
+                    {
+                      "name": "department",
+                      "expression": "`department`"
+                    },
+                    {
+                      "name": "total_orders",
+                      "expression": "`total_orders`"
+                    },
+                    {
+                      "name": "product_name",
+                      "expression": "`product_name`"
+                    },
+                    {
+                      "name": "total_reorders",
+                      "expression": "`total_reorders`"
+                    },
+                    {
+                      "name": "reorder_rate",
+                      "expression": "`reorder_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "department",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 0,
+                    "title": "Departamento",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "total_orders",
+                    "numberFormat": "00,000",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 1,
+                    "title": "Total de ordenes",
+                    "allowSearch": false,
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "description": "Total de ordenes"
+                  },
+                  {
+                    "fieldName": "product_name",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "string",
+                    "displayAs": "string",
+                    "visible": true,
+                    "order": 2,
+                    "title": "Producto",
+                    "allowSearch": false,
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "total_reorders",
+                    "numberFormat": "00,000",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "integer",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 3,
+                    "title": "Total de reordenes",
+                    "allowSearch": false,
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false
+                  },
+                  {
+                    "fieldName": "reorder_rate",
+                    "numberFormat": "0.00%",
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "type": "float",
+                    "displayAs": "number",
+                    "visible": true,
+                    "order": 4,
+                    "title": "Tasa de reorden",
+                    "allowSearch": false,
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "scalePercentBy100": true
+                  }
+                ]
+              },
+              "invisibleColumns": [],
+              "allowHTMLByDefault": false,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "condensed": true,
+              "withRowNumber": false,
+              "frame": {
+                "showTitle": false
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "4427b798",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block;\"><span style=\"font-size:18px\">**Tabla de productos por departamento**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#3C513E"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "e7df1902",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block;\"><span style=\"font-size:18px\">**Top departamentos por volumen de productos vendidos**</span></span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#3C513E"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "total-productos-vendidos",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "efb01996",
+                  "fields": [
+                    {
+                      "name": "sum(total_products_sold)",
+                      "expression": "SUM(`total_products_sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_products_sold)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Unidades Vendidas",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "144e8ba7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ca2e7122",
+                  "fields": [
+                    {
+                      "name": "sum(distinct_orders)",
+                      "expression": "SUM(`distinct_orders`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(distinct_orders)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Órdenes únicas",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "9831a582",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "efb01996",
+                  "fields": [
+                    {
+                      "name": "countdistinct(department)",
+                      "expression": "COUNT(DISTINCT `department`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(department)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total de departamentos",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "ea3a9d64",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ca2e7122",
+                  "fields": [
+                    {
+                      "name": "avg(reorder_rate)",
+                      "expression": "AVG(`reorder_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(reorder_rate)",
+                  "style": {
+                    "rules": [
+                      {
+                        "condition": {
+                          "operator": ">="
+                        },
+                        "color": "#00A972"
+                      }
+                    ]
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de recompra",
+                "showDescription": false,
+                "headerAlignment": "center"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "c9a74a24",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size:14px\">*Los departamentos con mayor volumen no siempre presentan la mayor tasa de recompra, lo que indica oportunidades para estrategias de fidelización específicas por categoría.Los departamentos con mayor volumen no siempre presentan la mayor tasa de recompra, lo que indica oportunidades para estrategias de fidelización específicas por categoría.*</span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#491D1D"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 6,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "a3a76bd6",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "top-visible",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dd5a514a2915ed959e7f86417_p_top_n",
+                "query": {
+                  "datasetName": "efb01996",
+                  "parameters": [
+                    {
+                      "name": "p_top_n",
+                      "keyword": "p_top_n"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44def671005b0a6abd2675b44ea_p_top_n",
+                "query": {
+                  "datasetName": "ca2e7122",
+                  "parameters": [
+                    {
+                      "name": "p_top_n",
+                      "keyword": "p_top_n"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dfe271978a28ea566f688546a_p_top_n",
+                "query": {
+                  "datasetName": "38b25f30",
+                  "parameters": [
+                    {
+                      "name": "p_top_n",
+                      "keyword": "p_top_n"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44e139a16098b6007d31f0887a6_p_top_n",
+                "query": {
+                  "datasetName": "0a63d362",
+                  "parameters": [
+                    {
+                      "name": "p_top_n",
+                      "keyword": "p_top_n"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44e1d3d1bb3a609c2d2d3de6ac3_p_top_n",
+                "query": {
+                  "datasetName": "41f4aaa7",
+                  "parameters": [
+                    {
+                      "name": "p_top_n",
+                      "keyword": "p_top_n"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "p_top_n",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dd5a514a2915ed959e7f86417_p_top_n"
+                  },
+                  {
+                    "parameterName": "p_top_n",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44def671005b0a6abd2675b44ea_p_top_n"
+                  },
+                  {
+                    "parameterName": "p_top_n",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dfe271978a28ea566f688546a_p_top_n"
+                  },
+                  {
+                    "parameterName": "p_top_n",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44e139a16098b6007d31f0887a6_p_top_n"
+                  },
+                  {
+                    "parameterName": "p_top_n",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44e1d3d1bb3a609c2d2d3de6ac3_p_top_n"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top visible"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "minimo-por-producto",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dd5a514a2915ed959e7f86417_p_min_total_prod",
+                "query": {
+                  "datasetName": "efb01996",
+                  "parameters": [
+                    {
+                      "name": "p_min_total_prod",
+                      "keyword": "p_min_total_prod"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "p_min_total_prod",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dd5a514a2915ed959e7f86417_p_min_total_prod"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Mínimo por producto"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "minimo-de-ordenes",
+            "queries": [
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dfe271978a28ea566f688546a_p_min_orders",
+                "query": {
+                  "datasetName": "38b25f30",
+                  "parameters": [
+                    {
+                      "name": "p_min_orders",
+                      "keyword": "p_min_orders"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44e139a16098b6007d31f0887a6_p_min_orders",
+                "query": {
+                  "datasetName": "0a63d362",
+                  "parameters": [
+                    {
+                      "name": "p_min_orders",
+                      "keyword": "p_min_orders"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "parameterName": "p_min_orders",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44dfe271978a28ea566f688546a_p_min_orders"
+                  },
+                  {
+                    "parameterName": "p_min_orders",
+                    "queryName": "parameter_dashboards/01f0f44dc03913eeafba1dc099ed26b3/datasets/01f0f44e139a16098b6007d31f0887a6_p_min_orders"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Mínimo de ordenes"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
